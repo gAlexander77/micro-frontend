@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nav Component Dev</title>
+  </head>
+  <body style="margin: 0; font-family: system-ui, sans-serif">
+    <script type="module" src="/src/nav.ts"></script>
+    <app-nav
+      app-name="Micro Frontend PoC"
+      links='[{"label":"Shell (Home)","href":"/"},{"label":"Next.js App","href":"/nextapp"},{"label":"React App","href":"/reactapp"},{"label":"Svelte App","href":"/svelteapp"},{"label":"Vue App","href":"/vueapp"},{"label":"Angular App","href":"/angularapp"}]'
+    ></app-nav>
+    <main style="padding: 2rem">
+      <h1>Nav Component Dev Harness</h1>
+      <p>This page lets you test the <code>&lt;app-nav&gt;</code> web component in isolation.</p>
+    </main>
+  </body>
+</html>

@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
-import { APPS, APP_NAME } from "@micro-frontend/shared";
+import Script from "next/script";
 
 export const metadata: Metadata = {
-  title: APP_NAME,
+  title: "Micro Frontend PoC",
   description: "Micro Frontend Proof of Concept with Turborepo",
 };
+
+const NAV_LINKS = JSON.stringify([
+  { label: "Shell (Home)", href: "/" },
+  { label: "Next.js App", href: "/nextapp" },
+  { label: "React App", href: "/reactapp" },
+  { label: "Svelte App", href: "/svelteapp" },
+  { label: "Vue App", href: "/vueapp" },
+  { label: "Angular App", href: "/angularapp" },
+]);
 
 export default function RootLayout({
   children,
@@ -14,28 +23,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body style={{ margin: 0, fontFamily: "system-ui, sans-serif" }}>
-        <nav
-          style={{
-            display: "flex",
-            gap: "1rem",
-            padding: "1rem 2rem",
-            backgroundColor: "#111",
-            color: "#fff",
-            alignItems: "center",
-            flexWrap: "wrap",
-          }}
-        >
-          <strong style={{ marginRight: "1rem" }}>{APP_NAME}</strong>
-          {APPS.map((app) => (
-            <a
-              key={app.path}
-              href={app.path}
-              style={{ color: "#ccc", textDecoration: "none" }}
-            >
-              {app.name}
-            </a>
-          ))}
-        </nav>
+        <Script
+          src="http://localhost:3006/src/nav.ts"
+          strategy="beforeInteractive"
+        />
+        {/* @ts-expect-error -- custom element */}
+        <app-nav app-name="Micro Frontend PoC" links={NAV_LINKS} />
         <main style={{ padding: "2rem" }}>{children}</main>
       </body>
     </html>

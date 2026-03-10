@@ -3,11 +3,16 @@
 <head>
   <meta charset="utf-8">
   <title>AngularApp</title>
-  <base href="/">
+  <base href="/angularapp/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <script type="module" src="http://localhost:3006/src/nav.ts"></script>
 </head>
-<body>
+<body style="margin: 0; font-family: system-ui, sans-serif">
+  <app-nav
+    app-name="Micro Frontend PoC"
+    links='[{"label":"Shell (Home)","href":"/"},{"label":"Next.js App","href":"/nextapp"},{"label":"React App","href":"/reactapp"},{"label":"Svelte App","href":"/svelteapp"},{"label":"Vue App","href":"/vueapp"},{"label":"Angular App","href":"/angularapp"}]'
+  ></app-nav>
   <app-root></app-root>
 </body>
 </html>
